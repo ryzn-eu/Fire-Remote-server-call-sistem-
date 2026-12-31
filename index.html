@@ -174,13 +174,10 @@
       <div class="aura-content">
         <svg viewBox="0 0 100 100" width="70" style="margin-bottom:12px;"><circle cx="50" cy="50" r="40" stroke="url(#svg-aura-grad)" stroke-width="4" fill="none"/><path d="M35 50 L45 60 L65 35" stroke="#00f2fe" stroke-width="4" fill="none"/></svg>
         <h2 class="aura-title">AURA MUSIC</h2>
-        <p style="font-size:18px; line-height:1.5;">L'esperienza sta arrivando.<br>Ci vediamo all'Aura Music Festival di <strong>Rio de Janeiro</strong> per il lancio globale.</p>
-        <div class="countdown-box" id="auraCountdown">
-          <div class="time-node"><div class="time-val" id="cd-d">00</div><div class="time-lbl">Giorni</div></div>
-          <div class="time-node"><div class="time-val" id="cd-h">00</div><div class="time-lbl">Ore</div></div>
-          <div class="time-node"><div class="time-val" id="cd-m">00</div><div class="time-lbl">Minuti</div></div>
-          <div class="time-node"><div class="time-val" id="cd-s">00</div><div class="time-lbl">Secondi</div></div>
-        </div>
+        <p style="font-size:18px; line-height:1.5;">Aura Music e Aura Artist sono disponibili.</p>
+        <p style="margin:16px auto;line-height:1.6">Aura+ è gratuito fino al 9 gennaio 2027 incluso. Dal 10 gennaio puoi acquistare la licenza a 3,99 € al mese.</p>
+        <a class="btn-primary" style="display:inline-block" href="https://pl-globalaura.com/?artist=register">Registrati</a>
+        <a style="display:block;margin-top:18px;color:var(--aura-cyan)" href="https://sb-horizon.eu/#aura">Licenze Aura+</a>
       </div>
     </div>
   </main>
@@ -492,7 +489,7 @@
         renderChats(); 
       });
 
-      listenPosts(); listenStories(); listenNotifications(); setupAuraCountdown();
+      listenPosts(); listenStories(); listenNotifications();
     }
 
     // SEGUITI / FOLLOWERS LIST
@@ -900,18 +897,6 @@
     window.closeChat = () => { sys.activeChat = null; document.getElementById('activeChat').style.display = 'none'; document.getElementById('chatList').style.display = 'block'; };
     window.sendMessage = async () => { const i = document.getElementById('chatInputMsg'); if(!i.value || !sys.activeChat) return; const cid = sys.curUser.uid < sys.activeChat ? `${sys.curUser.uid}_${sys.activeChat}` : `${sys.activeChat}_${sys.curUser.uid}`; await push(ref(db, `chats/${cid}`), { sender: sys.curUser.uid, txt: i.value, ts: Date.now() }); i.value = ''; };
 
-    // COUNTDOWN EVENTO
-    function setupAuraCountdown() {
-      const targetDate = new Date('2026-09-24T00:00:00').getTime();
-      setInterval(() => {
-        const now = new Date().getTime(); const distance = targetDate - now;
-        if(distance < 0) return;
-        document.getElementById('cd-d').innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
-        document.getElementById('cd-h').innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
-        document.getElementById('cd-m').innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
-        document.getElementById('cd-s').innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
-      }, 1000);
-    }
   </script>
 
   <!-- INTERFACCIA E SCHEDE MODALI -->
